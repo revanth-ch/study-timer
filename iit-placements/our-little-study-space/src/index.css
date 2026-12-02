@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 18% 4%;
+    --foreground: 240 6% 94%;
+    --card: 225 15% 7%;
+    --card-foreground: 240 6% 94%;
+    --primary: 171 66% 50%;
+    --primary-foreground: 225 20% 6%;
+    --secondary: 224 12% 13%;
+    --secondary-foreground: 240 5% 88%;
+    --muted: 224 12% 12%;
+    --muted-foreground: 240 5% 58%;
+    --accent: 224 12% 15%;
+    --accent-foreground: 240 5% 94%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 225 12% 15%;
+    --input: 225 12% 16%;
+    --ring: 171 66% 50%;
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-[#090a0d] text-zinc-100 font-sans antialiased overflow-x-clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Improve native datetime-local icon visibility on dark background */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  cursor: pointer;
+}
